@@ -8,6 +8,7 @@ from typing import Any, cast
 import voluptuous as vol
 
 from homeassistant.const import CONF_NAME
+from homeassistant.core import callback
 from homeassistant.helpers import selector
 from homeassistant.helpers.schema_config_entry_flow import (
     SchemaConfigFlowHandler,
@@ -31,6 +32,7 @@ MODE_SELECTOR = selector.SelectSelector(
     selector.SelectSelectorConfig(
         options=[MODE_TIME, MODE_SUNRISE, MODE_SUNSET],
         mode=selector.SelectSelectorMode.DROPDOWN,
+        translation_key="mode",
     )
 )
 
@@ -79,6 +81,7 @@ class ConfigFlowHandler(SchemaConfigFlowHandler, domain=DOMAIN):
     config_flow = CONFIG_FLOW
     options_flow = OPTIONS_FLOW
 
+    @callback
     def async_config_entry_title(self, options: Mapping[str, Any]) -> str:
         """Return config entry title."""
-        return cast(str, options["name"])
+        return cast(str, options[CONF_NAME])

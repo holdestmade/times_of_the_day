@@ -1,11 +1,11 @@
 {
   "domain": "tod",
   "name": "Times of the Day",
-  "codeowners": [],
+  "codeowners": ["@holdestmade"],
   "config_flow": true,
-  "documentation": "https://www.home-assistant.io/integrations/tod",
+  "documentation": "https://github.com/holdestmade/times_of_the_day",
   "integration_type": "helper",
   "iot_class": "calculated",
-  "quality_scale": "internal",
+  "issue_tracker": "https://github.com/holdestmade/times_of_the_day/issues",
   "version": "0.1.0"
 }
